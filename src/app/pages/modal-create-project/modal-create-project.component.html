@@ -13,8 +13,8 @@
       }
     </mat-form-field>
     <mat-form-field class="w-100 mb-3" appearance="outline">
-        <mat-label>Descipcion</mat-label>
-        <input matInput formControlDescription="descripcion">
+        <mat-label>Descipcion del Proyecto</mat-label>
+        <textarea matInput formControlName="descripcion" rows="3"></textarea>
         @if (formCreateProject.get('descripcion')?.hasError('required')) {
             <mat-error>La descripcion es obligatoria.</mat-error>
         }
@@ -24,8 +24,7 @@
     </mat-form-field>
 
   </form>
-
+</mat-dialog-content>  
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Cancelar</button>
   <button mat-flat-button class="bg-cyan" [disabled]="formCreateProject.invalid" (click)="onSubmit()">Crear</button>
-</mat-dialog-actions>
