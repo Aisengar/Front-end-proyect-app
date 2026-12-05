@@ -31,7 +31,6 @@ export class ProjectDetailComponent implements OnInit {
 
   displayedColumns: string[] = ['nombre', 'email', 'action'];
 
-  // signal: cuando cambia su valor, Angular vuelve a dibujar la pantalla
   project = signal<any>(null);
 
   dataSource = new MatTableDataSource<any>([]);

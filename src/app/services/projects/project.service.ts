@@ -32,7 +32,6 @@ export class ProjectService {
     return this.http.get<any>(endpoint);
   }
 
-  // Trae un proyecto con su administrador y sus usuarios asignados
   getProjectById(projectId: number): Observable<any> {
     const endpoint = `${this.urlBaseServices}/api/proyectos/${projectId}`;
     return this.http.get<any>(endpoint);
