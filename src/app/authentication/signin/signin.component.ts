@@ -67,7 +67,7 @@ export class SigninComponent implements OnInit {
             sessionStorage.setItem('accessToken', res.token);
   
             // Mostrar en consola para depuración
-            console.log('Token recibido:', res.token);
+            //console.log('Token recibido:', res.token);
   
             // Actualizar el usuario en AuthService
             this.authService.setToken(res.token);

@@ -173,7 +173,7 @@ export class ProjectsComponent implements OnInit {
   deleteProject(projectId: number): void {
     this.projectService.deleteProject(projectId).subscribe({
       next: (response) => {
-        this._snackBar.open(response.message, 'Cerrar', { duration: 5000 });
+        this._snackBar.open(response.result.message, 'Cerrar', { duration: 5000 });
         this.getAllProjects();
       },
       error: (error) => {

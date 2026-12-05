@@ -125,7 +125,6 @@ export class UsersComponent implements OnInit {
       distinctUntilChanged()
     ).subscribe((value: any) => {
       this.userDefaultFilterSearch[filterKey] = value;
-      console.log(this.userDefaultFilterSearch);
       this.getAllUserByAdministrator({ ...this.userDefaultFilterSearch, [filterKey]: value });
     });
   }
@@ -140,6 +139,7 @@ export class UsersComponent implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.dataSource.data = [];
         this.isLoading = false;
       }
     });
@@ -179,7 +179,7 @@ export class UsersComponent implements OnInit {
   deleteUser(userId: number): void {
     this.userService.deleteUser(userId).subscribe({
       next: (response) => {
-        this._snackBar.open(response.message, 'Cerrar', { duration: 5000 });
+        this._snackBar.open(response.result.message, 'Cerrar', { duration: 5000 });
         this.getAllUserByAdministrator();
       },
       error: (error) => {

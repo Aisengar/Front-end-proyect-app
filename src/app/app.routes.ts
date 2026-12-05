@@ -20,13 +20,6 @@ export const APP_ROUTE: Route[] = [
             (m) => m.PAGES_ROUTE
           ),
       },
-      {
-        path: 'projects',
-        loadChildren: () =>
-          import('./pages/pages.routes').then(
-            (m) => m.PAGES_ROUTE
-          ),
-      },
     ],
   },
   {

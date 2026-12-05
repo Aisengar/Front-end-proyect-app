@@ -78,7 +78,7 @@ export class ModalEditUsersComponent {
           this.dialogRef.close(true);
         },
         error: (error) => {
-          const errorMessage = error.error?.result || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
+          const errorMessage = error.error?.message || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
           this._snackBar.open(errorMessage, 'Cerrar', { duration: 5000 });
         }
       });
