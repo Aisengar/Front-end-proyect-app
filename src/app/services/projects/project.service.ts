@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { URL_SERVICIOS } from '@core/models/config';
 import { Observable } from 'rxjs';
@@ -27,18 +27,9 @@ export class ProjectService {
     return this.http.delete<any>(endpoint);
   }
 
-  getAllProjects(filters?: any): Observable<any> {
+  getAllProjects(): Observable<any> {
     const endpoint = `${this.urlBaseServices}/api/proyectos`;
-    let params = new HttpParams();
-
-    if (filters?.name) {
-      params = params.set('nombre', filters.name);
-    }
-    if (filters?.administrador_id) {
-      params = params.set('administrador_id', filters.administrador_id);
-    }
-
-    return this.http.get<any>(endpoint, { params });
+    return this.http.get<any>(endpoint);
   }
 
   // Trae un proyecto con su administrador y sus usuarios asignados

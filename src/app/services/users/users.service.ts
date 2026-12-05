@@ -1,5 +1,5 @@
 
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { URL_SERVICIOS } from '@core/models/config';
 import { Observable } from 'rxjs';
@@ -28,13 +28,9 @@ export class UsersService {
     return this.http.delete<any>(endpoint);
   }
 
-  getAllUserByAdministrator(filters?: any): Observable<any> {
+  getAllUserByAdministrator(): Observable<any> {
     const endpoint = `${this.urlBaseServices}/api/users`;
-    const params = new HttpParams({ fromObject: {
-      nombre: filters?.name || '',
-      email: filters?.email || ''
-    } });
-    return this.http.get<any>(endpoint, { params });
+    return this.http.get<any>(endpoint);
   }
 
   getAllAdministrator(): Observable<any> {

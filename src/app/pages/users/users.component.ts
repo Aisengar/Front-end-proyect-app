@@ -19,7 +19,6 @@ import { UsersService } from 'app/services/users/users.service';
 import { ModalCreateUserComponent } from 'app/pages/modal-create-user/modal-create-user.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalEditUsersComponent } from 'app/pages/modal-edit-users/modal-edit-users.component';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 export interface User {
   name: string;
@@ -81,11 +80,6 @@ export class UsersComponent implements OnInit {
 
   isLoading = false;
 
-  userDefaultFilterSearch: any = {
-    name: undefined,
-    email: undefined,
-  }
-
 
   constructor(
     private readonly _formBuilder: FormBuilder,
@@ -97,8 +91,8 @@ export class UsersComponent implements OnInit {
   ngOnInit(): void {
     this.createUserFormSearchFilter();
     this.getAllUserByAdministrator();
-    this.handleUserFilterChange('name', 'name');
-    this.handleUserFilterChange('email', 'email');
+    this.configureFilter();
+    this.userFormSearchFilter.valueChanges.subscribe(() => this.applyFilter());
   }
 
   private createUserFormSearchFilter() {
@@ -119,19 +113,27 @@ export class UsersComponent implements OnInit {
     }
   }
 
-  private handleUserFilterChange(controlName: string, filterKey: string) {
-    this.userFormSearchFilter.controls[controlName].valueChanges.pipe(
-      debounceTime(500),
-      distinctUntilChanged()
-    ).subscribe((value: any) => {
-      this.userDefaultFilterSearch[filterKey] = value;
-      this.getAllUserByAdministrator({ ...this.userDefaultFilterSearch, [filterKey]: value });
-    });
+  private configureFilter(): void {
+    this.dataSource.filterPredicate = (user: any) => {
+      const { name, email } = this.userFormSearchFilter.value;
+      const nameText = (name || '').trim().toLowerCase();
+      const emailText = (email || '').trim().toLowerCase();
+
+      const matchesName = user.nombre.toLowerCase().includes(nameText);
+      const matchesEmail = user.email.toLowerCase().includes(emailText);
+
+      return matchesName && matchesEmail;
+    };
   }
 
-  getAllUserByAdministrator(filters?: any): void {
+  private applyFilter(): void {
+    this.dataSource.filter = JSON.stringify(this.userFormSearchFilter.value);
+    this.dataSource.paginator?.firstPage();
+  }
+
+  getAllUserByAdministrator(): void {
     this.isLoading = true;
-    this.userService.getAllUserByAdministrator(filters).subscribe({
+    this.userService.getAllUserByAdministrator().subscribe({
       next: (response: any) => {
         this.usersList = response.users;
         this.dataSource.data = response.users;

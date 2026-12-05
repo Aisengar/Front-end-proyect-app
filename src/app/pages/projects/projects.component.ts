@@ -15,7 +15,6 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog } from '@angular/material/dialog';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { UsersService } from 'app/services/users/users.service';
 import { ProjectService } from 'app/services/projects/project.service';
 import { ModalCreateProjectComponent } from 'app/pages/modal-create-project/modal-create-project.component';
@@ -72,11 +71,6 @@ export class ProjectsComponent implements OnInit {
 
   isLoading = false;
 
-  projectDefaultFilterSearch: any = {
-    nombre: undefined,
-    administrador_id: undefined,
-  };
-
   constructor(
     private readonly _formBuilder: FormBuilder,
     private readonly projectService: ProjectService,
@@ -89,8 +83,8 @@ export class ProjectsComponent implements OnInit {
     this.createProjectFormSearchFilter();
     this.getAllAdministrators();
     this.getAllProjects();
-    this.handleProjectFilterChange('nombre', 'nombre');
-    this.handleProjectFilterChange('administrador_id', 'administrador_id');
+    this.configureFilter();
+    this.projectFormSearchFilter.valueChanges.subscribe(() => this.applyFilter());
   }
 
   private createProjectFormSearchFilter() {
@@ -100,14 +94,21 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  private handleProjectFilterChange(controlName: string, filterKey: string) {
-    this.projectFormSearchFilter.controls[controlName].valueChanges.pipe(
-      debounceTime(500),
-      distinctUntilChanged()
-    ).subscribe((value: any) => {
-      this.projectDefaultFilterSearch[filterKey] = value || undefined;
-      this.getAllProjects(this.projectDefaultFilterSearch);
-    });
+  private configureFilter(): void {
+    this.dataSource.filterPredicate = (project: any) => {
+      const { nombre, administrador_id } = this.projectFormSearchFilter.value;
+      const searchText = (nombre || '').trim().toLowerCase();
+
+      const matchesName = project.nombre.toLowerCase().includes(searchText);
+      const matchesAdmin = !administrador_id || project.administrador_id === administrador_id;
+
+      return matchesName && matchesAdmin;
+    };
+  }
+
+  private applyFilter(): void {
+    this.dataSource.filter = JSON.stringify(this.projectFormSearchFilter.value);
+    this.dataSource.paginator?.firstPage();
   }
 
   getAllAdministrators(): void {
@@ -119,14 +120,9 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  getAdministratorName(administradorId: number): string {
-    const admin = this.administratorsList.find(admin => admin.id === administradorId);
-    return admin ? admin.nombre : 'Desconocido';
-  }
-
-  getAllProjects(filters?: any): void {
+  getAllProjects(): void {
     this.isLoading = true;
-    this.projectService.getAllProjects(filters).subscribe({
+    this.projectService.getAllProjects().subscribe({
       next: (response: any) => {
         this.projectList = response.proyects;
         this.dataSource.data = response.proyects;
