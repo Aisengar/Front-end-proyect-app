@@ -33,7 +33,6 @@ export class ModalAssignUserComponent implements OnInit {
     this.getAvailableUsers();
   }
 
-  // Mis usuarios, menos los que ya están en el proyecto
   private getAvailableUsers(): void {
     this.usersService.getAllUserByAdministrator().subscribe({
       next: (response) => {
@@ -43,7 +42,6 @@ export class ModalAssignUserComponent implements OnInit {
       },
       error: (error) => {
         this.isLoading.set(false);
-        // El backend responde 404 cuando el administrador no tiene usuarios
         if (error.status !== 404) {
           this.showError(error, 'Error al cargar los usuarios');
         }
