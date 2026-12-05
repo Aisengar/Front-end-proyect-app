@@ -16,7 +16,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog } from '@angular/material/dialog';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { UsersService } from 'app/services/users/users.service';
-import { ProjectService } from 'app/services/projects/proyect.service';
+import { ProjectService } from 'app/services/projects/project.service';
 import { ModalCreateProjectComponent } from 'app/pages/modal-create-project/modal-create-project.component';
 import { ModalEditProjectComponent } from 'app/pages/modal-edit-project/modal-edit-project.component';
 

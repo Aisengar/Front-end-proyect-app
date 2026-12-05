@@ -16,7 +16,7 @@ export class MainComponent {
   rol = "";
 
   constructor(private readonly authService: AuthService) {
-    this.nombre = this.authService.getAuthFromSessionStorage().nombre ?? '';
+    this.nombre = this.authService.getAuthFromSessionStorage()?.nombre ?? '';
     this.rol = this.authService.getRoleInfoByToken()?.roleName ?? '';
   }
   
