@@ -1,0 +1,19 @@
+.info-title {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.project-info {
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 4px 0 20px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.no-data-message {
+  margin: 16px;
+}

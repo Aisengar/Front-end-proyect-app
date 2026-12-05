@@ -70,6 +70,9 @@
                 <ng-container matColumnDef="action">
                   <th mat-header-cell *matHeaderCellDef width="10%"> Acciones </th>
                   <td mat-cell *matCellDef="let element">
+                    <button mat-icon-button matTooltip="Ver detalle" [routerLink]="['/page/projects', element.id]">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
                     <button mat-icon-button matTooltip="Editar proyecto" (click)="openModalUpdateProject(element)">
                       <mat-icon>edit</mat-icon>
                     </button>

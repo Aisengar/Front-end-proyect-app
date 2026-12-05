@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -25,6 +26,7 @@ import { ModalEditProjectComponent } from 'app/pages/modal-edit-project/modal-ed
   imports: [
     BreadcrumbComponent,
     DatePipe,
+    RouterLink,
     MatFormFieldModule,
     MatSelectModule,
     MatOptionModule,

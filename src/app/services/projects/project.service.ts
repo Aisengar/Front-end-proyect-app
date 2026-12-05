@@ -41,6 +41,22 @@ export class ProjectService {
     return this.http.get<any>(endpoint, { params });
   }
 
+  // Trae un proyecto con su administrador y sus usuarios asignados
+  getProjectById(projectId: number): Observable<any> {
+    const endpoint = `${this.urlBaseServices}/api/proyectos/${projectId}`;
+    return this.http.get<any>(endpoint);
+  }
+
+  assignUser(projectId: number, userId: number): Observable<any> {
+    const endpoint = `${this.urlBaseServices}/api/proyectos/${projectId}/usuarios`;
+    return this.http.post<any>(endpoint, { usuario_id: userId });
+  }
+
+  removeUser(projectId: number, userId: number): Observable<any> {
+    const endpoint = `${this.urlBaseServices}/api/proyectos/${projectId}/usuarios/${userId}`;
+    return this.http.delete<any>(endpoint);
+  }
+
   getAllAdministrator(): Observable<any> {
     const endpoint = `${this.urlBaseServices}/api/users/rol/1`;
     return this.http.get<any>(endpoint);
