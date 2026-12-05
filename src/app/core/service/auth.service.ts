@@ -86,7 +86,7 @@ export class AuthService {
   }
 
   logout() {
-    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('accessToken');
     this.router.navigate(['/authentication/signin'], {
       queryParams: {},
     });
@@ -98,16 +98,16 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<any> {
-    const endpoint = `${this.urlBaseServices}/api/v1/auth/login`;
+    const endpoint = `${this.urlBaseServices}/api/auth/login`;
     return this.http.post<any>(endpoint, { email, password });
   }
 
   setToken(token: string): void {
-    sessionStorage.setItem('token', token);
+    sessionStorage.setItem('accessToken', token);
   }
 
   getToken(): string | null {
-    return sessionStorage.getItem('token');
+    return sessionStorage.getItem('accessToken');
   }
 
   isAdminLogged() {
