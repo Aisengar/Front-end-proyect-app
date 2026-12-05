@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from 'app/core';
 
 
 @Component({
@@ -11,10 +12,12 @@ import { Component } from '@angular/core';
   ],
 })
 export class MainComponent {
-  
+  nombre = "";
+  rol = "";
 
-  constructor() {
-    
+  constructor(private readonly authService: AuthService) {
+    this.nombre = this.authService.getAuthFromSessionStorage().nombre ?? '';
+    this.rol = this.authService.getRoleInfoByToken()?.roleName ?? '';
   }
   
 }
